@@ -461,7 +461,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: ./.github/workflows/benchmark-run.yml
+    uses: $/.github/workflows/benchmark-run.yml
     secrets:
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
