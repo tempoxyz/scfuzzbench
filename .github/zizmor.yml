@@ -6,6 +6,3 @@ rules:
       - benchmark-release.yml
       - benchmark-run.yml
       - docs.yml
-  ref-version-mismatch:
-    # Tempo's internal actions use immutable pins without matching semver tags.
-    disable: true
