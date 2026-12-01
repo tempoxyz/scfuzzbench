@@ -33,18 +33,10 @@ jobs:
           mv "${topdir}"/* .
           rm -rf "${topdir}" repo.tar.gz
 
-      - name: Setup Go
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-        with:
-          go-version: "1.27.1"
-          cache: false
-
-      - name: Install actionlint
-        run: go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
-
       - name: Lint GitHub Actions workflows
-        run: |
-          "$(go env GOPATH)/bin/actionlint" .github/workflows/*.yml
+        uses: tempoxyz/gh-actions/actions/jactionlint@ae362fbb5b5ff1100269c86935b781a09845144e # 2026-12-01T02-58-01Z-ae362fbb
+        with:
+          workflows-only: "true"
 
   terraform:
     runs-on: ubuntu-latest
